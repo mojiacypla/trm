@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e30">
+
+<title>Poker Kulübü</title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #173e30;
+        color: #f4eddb;
+        font-family: Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* POKER TABLE BACKGROUND */
+
+    main {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+
+        background:
+            radial-gradient(
+                ellipse at 50% 30%,
+                #ffffff09,
+                #00180e55 80%
+            ),
+            url("felt.jpg");
+
+        background-color: #173e30;
+    }
+
+    /* TABLE OUTLINE */
+
+    .table {
+        position: absolute;
+        inset: 22px;
+        border: 1px solid #b9b18b55;
+        border-radius: 48% / 18%;
+        pointer-events: none;
+    }
+
+    .table::after {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid #b9b18b22;
+        border-radius: inherit;
+    }
+
+    /* DECORATIVE POKER SYMBOLS */
+
+    .corner {
+        position: absolute;
+        font: clamp(80px, 15vw, 220px) Georgia, serif;
+        color: #d8d1ac12;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .a {
+        top: 4%;
+        left: 5%;
+    }
+
+    .b {
+        bottom: 4%;
+        right: 5%;
+        transform: rotate(180deg);
+    }
+
+    /* MAIN CONTENT */
+
+    article {
+        position: relative;
+        width: min(100%, 780px);
+        text-align: center;
+        padding: 32px 12px;
+    }
+
+    /* CLUB EMBLEM */
+
+    .mark {
+        display: inline-grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        border: 1px solid #c6b68d;
+        border-radius: 50%;
+        font: 42px Georgia, serif;
+        color: #d8c69e;
+        margin-bottom: 25px;
+    }
+
+    .eyebrow {
+        font-size: 11px;
+        letter-spacing: .24em;
+        font-weight: bold;
+        color: #d8c69e;
+        margin: 0 0 24px;
+    }
+
+    /* MAIN HEADLINE */
+
+    h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(54px, 9vw, 126px);
+        line-height: .94;
+        letter-spacing: -.055em;
+        margin: 0;
+    }
+
+    h1 em {
+        display: block;
+        font-weight: 400;
+    }
+
+    /* DESCRIPTION */
+
+    p.desc {
+        font-size: clamp(15px, 2vw, 19px);
+        line-height: 1.65;
+        max-width: 490px;
+        margin: 26px auto;
+        color: #e0e4d5;
+    }
+
+    /* FOUR POKER SUITS */
+
+    .suits {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        color: #c6b68d;
+        margin: 28px 0;
+        font: 18px Georgia, serif;
+    }
+
+    .suits::before,
+    .suits::after {
+        content: "";
+        height: 1px;
+        width: 55px;
+        background: #c6b68d66;
+    }
+
+    /* FEATURES */
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto 32px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 660px;
+    }
+
+    li {
+        padding: 9px 12px;
+        border-right: 1px solid #c6b68d55;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    li:last-child {
+        border: 0;
+    }
+
+    /* CTA BUTTON */
+
+    a.cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 55px;
+        padding: 20px 27px;
+        background: #f1e8d3;
+        color: #173e30;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: .09em;
+        min-width: 270px;
+        transition: background .2s ease;
+    }
+
+    a.cta:hover {
+        background: #fff9ec;
+    }
+
+    a:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 5px;
+    }
+
+    /* MOBILE ADAPTATION */
+
+    @media (max-width: 600px) {
+
+        main {
+            padding: 24px 18px;
+        }
+
+        .table {
+            inset: 9px;
+            border-radius: 45% / 9%;
+        }
+
+        article {
+            padding: 24px 8px;
+        }
+
+        .mark {
+            width: 54px;
+            height: 54px;
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(49px, 12vw, 76px);
+        }
+
+        ul {
+            grid-template-columns: 1fr 1fr;
+            row-gap: 12px;
+        }
+
+        li:nth-child(2) {
+            border: 0;
+        }
+
+        .cta {
+            width: min(100%, 340px);
+            min-width: 0 !important;
+        }
+
+        .corner {
+            font-size: 100px;
+        }
+
+        .desc {
+            margin-top: 22px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+        }
+    }
+
+</style>
+
+<!-- Meta Pixel Code -->
+
+<script>
+
+    !function(f,b,e,v,n,t,s) {
+
+        if(f.fbq)return;
+
+        n=f.fbq=function(){
+            n.callMethod
+                ? n.callMethod.apply(n,arguments)
+                : n.queue.push(arguments)
+        };
+
+        if(!f._fbq)f._fbq=n;
+
+        n.push=n;
+        n.loaded=!0;
+        n.version='2.0';
+        n.queue=[];
+
+        t=b.createElement(e);
+        t.async=!0;
+        t.src=v;
+
+        s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)
+
+    }(
+        window,
+        document,
+        'script',
+        'https://connect.facebook.net/en_US/fbevents.js'
+    );
+
+    fbq('init', '1480086063699486');
+    fbq('track', 'PageView');
+
+</script>
+
+<!-- End Meta Pixel Code -->
+
+</head>
+
+<body>
+
+<main>
+
+    <!-- Poker table outline -->
+
+    <div
+        class="table"
+        aria-hidden="true">
+    </div>
+
+    <!-- Decorative symbols -->
+
+    <span
+        class="corner a"
+        aria-hidden="true">
+        ♣
+    </span>
+
+    <span
+        class="corner b"
+        aria-hidden="true">
+        ♦
+    </span>
+
+    <article>
+
+        <!-- Club emblem -->
+
+        <div
+            class="mark"
+            aria-hidden="true">
+            ♠
+        </div>
+
+        <!-- Eyebrow -->
+
+        <p class="eyebrow">
+            POKER BİRLEŞTİRİR
+        </p>
+
+        <!-- Headline -->
+
+        <h1>
+            Bu masada
+            <em>biz bizeyiz.</em>
+        </h1>
+
+        <!-- Description -->
+
+        <p class="desc">
+            Gerçek poker. Dişine göre rakipler.
+            Oyun tutkusunu seninle paylaşan insanlar.
+        </p>
+
+        <!-- Poker suits -->
+
+        <div
+            class="suits"
+            aria-hidden="true">
+            ♠ &nbsp; ♥ &nbsp; ♣ &nbsp; ♦
+        </div>
+
+        <!-- Club features -->
+
+        <ul>
+            <li>7/24 Oyun</li>
+            <li>Özel Masalar</li>
+            <li>Adil Oyun</li>
+            <li>Kişiye Özel Destek</li>
+        </ul>
+
+        <!-- Telegram button -->
+
+        <a
+            class="cta"
+            href="https://t.me/+DBf3gE7_jtkwMzQ6"
+            onclick="if(window.fbq)fbq('trackCustom','JoinClubClick')"
+        >
+            KULÜBE KATIL
+
+            <span aria-hidden="true">
+                →
+            </span>
+
+        </a>
+
+    </article>
+
+</main>
+
+</body>
+</html>
